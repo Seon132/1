@@ -1,0 +1,68 @@
+# FastAPI 核心依赖
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+
+# 数据库相关
+sqlalchemy[asyncio]==2.0.31
+asyncpg==0.29.0
+alembic==1.13.1
+psycopg2-binary==2.9.9
+
+# Redis 和缓存
+redis==5.0.1
+redis-py==5.0.1
+
+# WebSocket 支持
+websockets
+
+# 认证和安全
+python-multipart
+
+# 文件处理
+aiofiles
+pillow
+
+# AI 和机器学习
+openai
+numpy
+ultralytics
+torch
+torchvision
+timm
+Pillow
+fer
+opencv-contrib-python
+tensorflow
+moviepy
+ffmpeg-python
+paddlepaddle
+paddleocr
+
+# CLIP 相关依赖
+clip-by-openai
+ftfy
+regex
+tqdm
+
+# HTTP 客户端
+httpx
+
+# 工具库
+python-dotenv
+click
+loguru
+
+# 监控和日志
+prometheus-client
+
+# 任务队列
+celery[redis]==5.3.4
+
+# 其他工具
+email-validator
+jinja2
+
+# 向量数据库
+qdrant-client

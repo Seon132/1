@@ -1,0 +1,71 @@
+{
+  "name": "图像增强与搜索工作流",
+  "description": "使用Topaz增强图像并进行Google搜索的完整工作流",
+  "version": "1.0",
+  "steps": [
+    {
+      "id": "step_1",
+      "name": "图像增强处理",
+      "type": "image_process",
+      "config": {
+        "image_path": "${input_image_path}",
+        "processing_type": "topaz",
+        "scale": 2,
+        "model": "Standard",
+        "output_variable": "enhanced_image"
+      },
+      "retry_count": 2,
+      "timeout": 300
+    },
+    {
+      "id": "step_2",
+      "name": "Google搜索",
+      "type": "browser_search",
+      "config": {
+        "query": "${search_query}",
+        "search_type": "google",
+        "max_results": 10,
+        "output_variable": "search_results"
+      },
+      "retry_count": 1,
+      "timeout": 60
+    },
+    {
+      "id": "step_3",
+      "name": "保存结果",
+      "type": "save_result",
+      "config": {
+        "enhanced_image_path": "${enhanced_image.output_path}",
+        "search_results": "${search_results}",
+        "output_format": "json"
+      }
+    }
+  ],
+  "input_parameters": {
+    "input_image_path": {
+      "type": "string",
+      "required": true,
+      "description": "输入图像文件路径"
+    },
+    "search_query": {
+      "type": "string",
+      "required": true,
+      "description": "Google搜索查询词"
+    }
+  },
+  "output_parameters": {
+    "enhanced_image": {
+      "type": "object",
+      "description": "增强后的图像信息"
+    },
+    "search_results": {
+      "type": "object",
+      "description": "Google搜索结果"
+    }
+  },
+  "settings": {
+    "max_execution_time": 600,
+    "enable_logging": true,
+    "enable_notifications": true
+  }
+}

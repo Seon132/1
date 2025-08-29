@@ -1,0 +1,40 @@
+# AI图像分析服务依赖包
+# 安装命令: pip install -r requirements_ai.txt
+
+# 核心AI框架
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.35.0
+accelerate>=0.24.0
+
+# 量化支持（可选，用于节省显存）
+bitsandbytes>=0.41.0; sys_platform != "darwin"
+
+# 计算机视觉
+ultralytics>=8.0.0
+supervision>=0.16.0
+opencv-python>=4.8.0
+pillow>=10.0.0
+
+# 基础数据处理
+numpy>=1.24.0
+pandas>=2.0.0
+
+# 缓存支持
+redis>=5.0.0
+
+# 图像处理增强（可选）
+# scikit-image>=0.21.0
+# imageio>=2.31.0
+
+# OCR支持（可选）
+# easyocr>=1.7.0
+# paddlepaddle>=2.5.0
+# paddleocr>=2.7.0
+
+# 性能优化（可选）
+# onnxruntime-gpu>=1.16.0; sys_platform == "linux"
+# onnxruntime>=1.16.0; sys_platform != "linux"
+
+# 系统监控（可选）
+psutil>=5.9.0
